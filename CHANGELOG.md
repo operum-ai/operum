@@ -4,6 +4,43 @@ All notable changes to Operum Desktop are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.64.0] - 2026-12-03
+
+### What's New
+- **OpenCode is now a main engine.** Run your agents on OpenCode with an OpenCode Go sign-in (the default) or an API key. All agents on a team share one Go allowance, and Operum tells you when a 5-hour, weekly or monthly limit is reached.
+- **Simpler first run.** New users choose between two engines, Cursor or OpenCode. Codex and Claude Code are still available under AI Engines.
+- **AI Engines page.** Each engine has its own tab, showing how it's signed in and which agents use it. Each agent now shows the model it is actually running.
+- **Engine errors show up in chat.** When an engine turn fails (for example, an invalid credential or a rejected request), the agent's chat shows one short notice naming the engine and the reason.
+- **Read-along transcript.** With Developer Mode on, every agent chat can switch between Terminal and Transcript for any engine.
+- **Sign in with ChatGPT for Codex**, offered to everyone alongside the API key.
+
+### Improvements
+- The OpenCode model picker lists the live models even before an agent is running, and Refresh queries them again.
+- Models that use the Anthropic- or Google-style API on OpenCode Go (such as Qwen4 Max) now work.
+- Images you attach reach OpenCode agents. When an attachment can't be delivered, the chat says why.
+- The OpenCode context gauge now reflects real per-call usage.
+- The agent overview shows usage as summary tiles plus a per-model table.
+- Creating a team takes fewer steps: one account choice, an automatic repository check, and a name filled in from the repository.
+- Usage-limit banners clear when the pause ends, can be dismissed, and label an estimated reset time.
+- Schedules show a short title, one details row and a two-line preview on each card.
+- Sign-in recovers on its own if the saved credential store is unreadable.
+- Quick Start has been removed. Every team now connects to your own GitHub repository.
+
+### Bug Fixes
+- A message delivered to an agent that never turns into a turn is now caught and reported, instead of being lost silently.
+- An OpenCode turn that never starts is reported instead of waiting forever.
+- OpenCode to-do updates reach the progress bar reliably.
+- The Terminal/Transcript switch no longer disappears from the sidebar chat when you go back to Mission Control.
+- Linux: in-chat video playback is turned off because it froze the app; video previews still work through ffmpeg.
+- The app no longer relaunches itself unless the window is really frozen, and it tells you when it declines to relaunch.
+- Local previews renew an expired session lease instead of showing the card as expired.
+- An idle PM is no longer flagged as stuck, and a task can no longer be delivered to an agent twice.
+- GitHub polling no longer stalls when a polling pass hangs.
+- Scheduled tasks that are skipped now say why.
+- Agents waiting on CI are released correctly when the CI result arrives after QA has already started.
+- A frozen model list can no longer block a model your engine actually offers.
+- Dependency security updates (ws, tar, cross-spawn, SvelteKit).
+
 ## [0.63.0] - 2026-11-16
 
 ### What's New
