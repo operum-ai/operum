@@ -4,6 +4,29 @@ All notable changes to Operum Desktop are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.65.0] - 2026-12-08
+
+### What's New
+- **Codex in first-run setup.** When you create a team or finish setting one up, you now choose from OpenCode, Codex or Cursor. Pick Codex and sign in with your ChatGPT plan or an OpenAI API key on the same screen. OpenCode stays the default, and Claude Code with an Anthropic API key is still available under AI Engines.
+- **Live Codex models.** The Codex model picker lists the models your account actually offers, and Refresh fetches them again. A session on Default now shows the model it is really running.
+- **Plans in Settings match the new pricing.** Operum is free. Standard leads with priority email support, and Premium with dedicated human support in a private Discord room. Prices are unchanged.
+
+### Improvements
+- Agents waiting on an engine sign-in now start once you sign in or press Re-check, and Mission Control names each waiting agent with its next step.
+- The Workflow Board's member filter now lists everyone assigned to a card on the board.
+- The "time in app" tile has been removed from the status bar. Issues closed and PRs merged are still shown.
+- The "Most Popular" badge has been removed from the plan cards.
+
+### Bug Fixes
+- macOS: the app raises its open-file limit at startup, addressing the "too many open files" errors some Mac users saw in 0.64.0.
+- Updates from agents to PM are no longer lost when PM is busy or the app restarts. An update that doesn't get through is resent and marked as a redelivery, and after five failed attempts you get a To Do.
+- OpenCode agents running without Operum's sandbox (every Windows start, or a team with the sandbox turned off) can now run commands and edit files, as they can when sandboxed. Folders outside the project and the web stay blocked.
+- An agent that starts with no task no longer shows a "File not found" error.
+- After using Back or Forward, the sidebar highlights the page that's actually on screen.
+- When the knowledge base syncs while agents are saving work in progress, it now restores your own uncommitted changes, never an agent's.
+- Security: tightened how the app creates folders and moves files inside agent workspaces, including OpenCode, Codex and Cursor sign-in files and chat attachments.
+- Dependency security updates: DOMPurify 3.5.1 (GHSA-hrxw-jjj6-2g2j, GHSA-qm7q-q8h9-jg8q) and serde_json 1.0.157 (RUSTSEC-2026-0649, RUSTSEC-2026-0650).
+
 ## [0.64.0] - 2026-12-03
 
 ### What's New
