@@ -4,6 +4,23 @@ All notable changes to Operum Desktop are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.66.0] - YYYY-MM-DD
+
+### What's New
+- **More options for MCP server sign-in.** For HTTP servers that use OAuth, you can now enter your own client ID, client secret, scopes and callback port, and copy the redirect URI. Client secrets are stored in your system keychain.
+
+### Improvements
+- Codex and OpenCode agents now show when they are working and stream their responses as they arrive. Sending a new message interrupts the current turn and starts the new one.
+- The Workflow Board and Mission Control now consistently show blue when work is waiting for CI.
+- Operum can recover from some stuck GitHub connections and gives clearer restart guidance when it cannot.
+
+### Bug Fixes
+- Agent replies remain visible in conversation history after a reload when their agent filter is off.
+- Messages sent while an agent session is restarting are queued for the new session instead of being lost.
+- Windows: corrected a file-locking problem that could interrupt agent work and lead to repeated dispatches.
+- Tasks in progress are retained through repeated agent stop-and-restart cycles, with an alert if repeated recovery attempts reach their limit.
+- Stopping an OpenCode agent in one team no longer cuts off the same agent role in another team.
+
 ## [0.65.0] - 2026-12-08
 
 ### What's New
