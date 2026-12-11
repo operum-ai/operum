@@ -4,7 +4,7 @@ All notable changes to Operum Desktop are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
-## [0.66.0] - YYYY-MM-DD
+## [0.66.0] - 2026-12-11
 
 ### What's New
 - **More options for MCP server sign-in.** For HTTP servers that use OAuth, you can now enter your own client ID, client secret, scopes and callback port, and copy the redirect URI. Client secrets are stored in your system keychain.
