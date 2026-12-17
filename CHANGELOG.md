@@ -4,6 +4,39 @@ All notable changes to Operum Desktop are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.67.0] - 2026-12-17
+
+### What's New
+- **Add MCP servers from a provider list or a URL.** Add MCP Server now starts with presets for Gmail, Google Calendar, GitHub, Supabase, Notion and Linear, or with any server URL, and you sign in from the same dialog. Gmail and Google Calendar come with a step-by-step guide to creating your own Google sign-in client. Pasting JSON is still available under Advanced.
+- **Sign-in status on MCP servers.** A server that still needs you to sign in shows a **Needs sign-in** or **Sign-in expired** badge on its Integrations card. Agents get the server once you sign in.
+- **Agents can start GitHub workflow runs and download build artifacts.** Two new GitHub tools let agents trigger a manually started workflow and save an Actions artifact.
+
+### Improvements
+- PM keeps its conversation with you when you switch teams, quit and reopen the app, or change PM's engine.
+- PM hands implementation work to the team instead of writing code itself.
+- Schedules: daily and weekly schedules follow the timezone you set, a schedule catching up after downtime no longer reports a false timeout, and nothing is delivered twice at startup.
+- Codex agents suggest reconnecting only when the problem really is the connection or sign-in.
+- Mission Control: the Recent Activity filter now reads "Show messages from:", and the Requests filter is hidden.
+- A repository that GitHub keeps reporting as not found now shows up as a setup problem for you to fix, instead of failing quietly.
+- The separate Claude Code pane is no longer offered. An agent saved on it runs on another engine and tells you why.
+- Operum mobile (in testing, not yet in the app stores): voice mode can read new PM replies aloud, you can explore a sample team without a desktop, and agents show correctly as Waiting for CI or Stopped.
+- Windows: sandbox enforcement stays off unless a machine opts in. This release adds test tooling for opted-in machines only; nothing changes for anyone else.
+- When a GitHub connection fails, Operum now logs the cause (DNS, connection, timeout, TLS or proxy) to help diagnose dropped connections. Tokens and proxy settings are never logged.
+
+### Bug Fixes
+- When the GitHub connection drops briefly, the alert now says Operum recovers on its own, instead of asking you to restart.
+- The update banner comes back in a session that has been running for days.
+- The "agent is stuck" alert no longer fires after an agent has finished, and explains why when it does fire.
+- Putting your computer to sleep is no longer counted as GitHub polling stalling.
+- A task you just dispatched is no longer overwritten by automatic recovery of an earlier one.
+- "No active team" is no longer reported while a team is active.
+- Fixed a rare hang when To Dos were reloaded and saved at the same moment.
+- Chat: status chips keep the spaces around them, and a chat card no longer says a file was attached when it wasn't.
+- Chat attachments keep uploading after the storage release they go to fills up.
+- Secret redaction hides secret-shaped values without blanking out ordinary code and text.
+- Mobile: live updates connect reliably, and the Tailscale connection check shows the real reason it failed and detects Tailscale running on macOS.
+- Security: the desktop no longer follows symbolic links that agents create in their workspaces, and agent instructions and workspace resets come from a trusted copy of the main branch.
+
 ## [0.66.0] - 2026-12-11
 
 ### What's New
